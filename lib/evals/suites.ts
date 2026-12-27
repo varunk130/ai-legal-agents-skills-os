@@ -17,10 +17,12 @@ export const DIMENSIONS: { key: Dimension; desc: string }[] = [
   { key: "Instruction-following", desc: "Did it do exactly what was asked, in the expected form?" },
 ];
 
+// The outputs, scores, rationales, latency and token counts below are written by
+// hand to show how an eval report could look. No model produced or judged them.
 export const EVAL_META = {
   dataset: "AI Legal Agents OS Golden Set v1",
   size: 20,
-  judge: "LLM-as-a-judge · Claude",
+  judge: "hand-written example scores",
   scale: "1–5 per dimension",
   passThreshold: 4.0,
   warnThreshold: 3.0,

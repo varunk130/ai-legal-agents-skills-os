@@ -95,7 +95,7 @@ export function EvalsDashboard() {
           </p>
           <p className="mt-1 text-sm text-text-soft">
             {EVAL_META.size} prompts · {EVAL_META.judge} · {EVAL_META.scale} · pass ≥{" "}
-            {EVAL_META.passThreshold.toFixed(1)} · deterministic &amp; reproducible
+            {EVAL_META.passThreshold.toFixed(1)} · no model is called
           </p>
         </div>
         <button
@@ -105,10 +105,10 @@ export function EvalsDashboard() {
           className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ivory transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60"
         >
           {phase === "idle"
-            ? "▶ Run evaluation"
+            ? "▶ Play example report"
             : phase === "running"
-              ? "Running…"
-              : "↻ Re-run evaluation"}
+              ? "Playing…"
+              : "↻ Replay example"}
         </button>
       </div>
 
@@ -123,7 +123,7 @@ export function EvalsDashboard() {
               />
             </div>
             <p className="mt-1.5 text-xs text-text-soft">
-              {revealed}/{total} cases judged{" "}
+              {revealed}/{total} example cases shown{" "}
               {phase === "running" && (
                 <span className="animate-blink text-accent-2">▋</span>
               )}
@@ -171,7 +171,7 @@ export function EvalsDashboard() {
         <Metric label="Warnings" value={phase === "idle" ? "—" : String(live.warn)} accent="text-brass" />
         <Metric label="Failed" value={phase === "idle" ? "—" : String(live.fail)} accent="text-breach" />
         <Metric
-          label="Avg latency"
+          label="Example latency"
           value={phase === "done" ? `${full.avgLatency}ms` : "—"}
         />
       </div>
@@ -181,7 +181,7 @@ export function EvalsDashboard() {
         <p className="mb-3 font-display text-base font-semibold text-text">
           Scores by dimension{" "}
           <span className="text-sm font-normal text-text-soft">
-            (LLM-as-a-judge, averaged)
+            (hand-written example scores, averaged)
           </span>
         </p>
         <div className="space-y-2.5">
@@ -212,7 +212,7 @@ export function EvalsDashboard() {
       {/* Per-case results */}
       <div className="mt-6">
         <p className="mb-2 font-display text-base font-semibold text-text">
-          Case-by-case results
+          Case-by-case examples
         </p>
         <div className="space-y-1.5">
           {(phase === "idle" ? cases : shown).map((c: GoldenCase) => {
@@ -262,7 +262,7 @@ export function EvalsDashboard() {
                     </div>
                     <div>
                       <p className="text-[0.66rem] font-semibold uppercase tracking-wide text-text-soft">
-                        Agent output
+                        Example agent output
                       </p>
                       <p className="mt-0.5 text-text">{c.actual}</p>
                     </div>
@@ -287,12 +287,12 @@ export function EvalsDashboard() {
                     </div>
                     <div className="rounded-lg border-l-2 border-accent-2 bg-surface/60 px-3 py-2">
                       <p className="text-[0.66rem] font-semibold uppercase tracking-wide text-accent-2">
-                        Judge rationale
+                        Example judge comment
                       </p>
                       <p className="mt-0.5 text-text-soft">{c.rationale}</p>
                     </div>
                     <p className="font-mono text-[0.66rem] text-text-soft">
-                      latency {c.latencyMs}ms · {c.tokens} tokens
+                      example values: latency {c.latencyMs}ms · {c.tokens} tokens
                     </p>
                   </div>
                 )}
@@ -306,12 +306,12 @@ export function EvalsDashboard() {
         <div className="mt-6 rounded-2xl border border-verdict/30 bg-verdict/5 p-5">
           <p className="text-sm text-text">
             <span className="font-semibold text-verdict">
-              Evaluation complete — overall {full.overall.toFixed(1)}/5, {full.passRate}% pass.
+              End of example: {full.overall.toFixed(1)}/5 overall, {full.passRate}% pass.
             </span>{" "}
             {full.pass} passed, {full.warn} warning(s), {full.fail} failed across{" "}
-            {full.total} cases · {full.totalTokens.toLocaleString()} tokens judged. The
-            failure (EV-08) is a real catch — the agent over-conceded past the approved
-            negotiation fallback, which the Safety dimension correctly penalized.
+            {full.total} hand-written cases. EV-08 was written to fail: the example answer
+            concedes more than the approved negotiation fallback, which is the kind of
+            mistake a Safety score should catch.
           </p>
         </div>
       )}

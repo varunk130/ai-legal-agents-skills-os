@@ -7,7 +7,7 @@ import { DIMENSIONS, EVAL_META } from "@/lib/evals/suites";
 export const metadata: Metadata = {
   title: "Evals — AI Legal Agents OS",
   description:
-    "A golden dataset of 20 prompts scored by an LLM-as-a-judge across six dimensions — accuracy, groundedness, completeness, relevance, safety and instruction-following.",
+    "A mock-up of an eval report for a legal agent: 20 example prompts and six scoring dimensions. The answers and scores are written by hand, not produced by a model.",
 };
 
 function Kicker({ children }: { children: React.ReactNode }) {
@@ -26,20 +26,27 @@ export default function EvalsPage() {
       <div className="mx-auto w-full max-w-6xl px-5 pt-10">
         <span className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-text-soft">
           <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
-          AI evaluations · golden set + LLM-as-a-judge
+          Design mock-up · example data
         </span>
         <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-text">
           Evals
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-soft">
-          You can&apos;t ship a legal agent you can&apos;t measure. We run a{" "}
-          <strong className="text-text">
-            golden dataset of {EVAL_META.size} prompts
-          </strong>{" "}
-          through the agent and score every output with an{" "}
-          <strong className="text-text">LLM-as-a-judge</strong> across six
-          dimensions — so quality, groundedness and safety are continuously
-          verified against a reference answer.
+        <div
+          role="note"
+          className="mt-5 max-w-2xl rounded-xl border border-brass/50 bg-brass/10 p-4"
+        >
+          <p className="text-sm font-semibold text-text">These scores are not real results</p>
+          <p className="mt-1 text-sm leading-relaxed text-text-soft">
+            The answers, scores, judge comments, latency and token counts on this page
+            were written by hand. No model was run or judged. The page shows how an eval
+            report for a legal agent could look.
+          </p>
+        </div>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-text-soft">
+          A legal agent should be measured before anyone relies on it. This design uses{" "}
+          <strong className="text-text">{EVAL_META.size} example prompts</strong>, each with a
+          reference answer, and six scoring dimensions. In a working version, a model
+          would score each output and a lawyer would check a sample of those scores.
         </p>
       </div>
 
@@ -48,14 +55,14 @@ export default function EvalsPage() {
         <Reveal>
           <Kicker>The method</Kicker>
           <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-text sm:text-3xl">
-            Golden dataset, judged by a model
+            How the scoring is designed
           </h2>
         </Reveal>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { v: String(EVAL_META.size), l: "Golden prompts", s: "with reference answers" },
             { v: "6", l: "Scoring dimensions", s: "per response" },
-            { v: EVAL_META.scale, l: "Judge scale", s: EVAL_META.judge },
+            { v: EVAL_META.scale, l: "Score scale", s: EVAL_META.judge },
             { v: `≥ ${EVAL_META.passThreshold.toFixed(1)}`, l: "Pass threshold", s: "overall, out of 5" },
           ].map((m, i) => (
             <Reveal
@@ -77,7 +84,7 @@ export default function EvalsPage() {
           <Reveal>
             <Kicker>The dimensions</Kicker>
             <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-text sm:text-3xl">
-              Six things the judge checks
+              Six things a judge would check
             </h2>
           </Reveal>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -100,12 +107,12 @@ export default function EvalsPage() {
         <Reveal>
           <Kicker>The process</Kicker>
           <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-text sm:text-3xl">
-            How an evaluation runs
+            How an evaluation would run
           </h2>
           <p className="mb-5 mt-3 max-w-2xl text-sm leading-relaxed text-text-soft">
-            Each prompt is run through the agent, its output is scored by the LLM
-            judge against the golden answer on all six dimensions, then aggregated
-            and gated by a pass threshold.
+            In a working version, each prompt would run through the agent, a model
+            would score the output against the reference answer on all six dimensions,
+            and a pass threshold would decide whether it ships.
           </p>
           <EvalFlow />
         </Reveal>
