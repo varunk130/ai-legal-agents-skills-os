@@ -136,7 +136,7 @@ export const HOW_IT_WORKS = {
     {
       n: "04",
       title: "Guardian verifies & ships",
-      body: "An AI-to-AI guardian checks citations, consistency and safety, then assembles an audit-trailed package. Evals score it continuously.",
+      body: "An AI-to-AI guardian checks citations, consistency and safety, then assembles an audit-trailed package.",
     },
   ],
 };

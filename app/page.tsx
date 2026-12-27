@@ -56,7 +56,7 @@ export default function Home() {
               href="/evals"
               className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-accent-2/60"
             >
-              Run the evals
+              See the eval design
             </Link>
           </div>
 
@@ -330,7 +330,7 @@ export default function Home() {
               href="/evals"
               className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-accent-2/60"
             >
-              Open the evals dashboard
+              See the eval design
             </Link>
           </div>
         </Reveal>

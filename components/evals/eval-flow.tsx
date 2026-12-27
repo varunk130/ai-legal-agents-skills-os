@@ -134,7 +134,7 @@ export function EvalFlow() {
           fontSize={10}
           className="fill-[var(--text-soft)]"
         >
-          deterministic · reproducible
+          planned design · not running yet
         </text>
       </svg>
     </div>

@@ -38,7 +38,7 @@ AI Legal Agents OS pairs two strengths in one workflow:
 | **`/` Home** | The pitch: Problem · Extent · ROI · Impact · Solution. |
 | **`/how-it-works` How it works** | The architecture: a layered stack, an SVG flow diagram (agent → MCP connectors → retrieval/RAG → model), the request lifecycle, and a now-vs-next roadmap. |
 | **`/agent` Master Agent** | One conversational agent (M365 Copilot-style) that **performs all 9 jobs**, streams its skills executing, and renders a verified, cited artifact for each. |
-| **`/evals` Evals** | A golden-set evaluation harness scored by an LLM-as-a-judge across six dimensions. |
+| **`/evals` Evals** | **Mock-up.** How an eval report for a legal agent could look: 20 example prompts and six scoring dimensions. The answers and scores are written by hand, not produced or judged by a model. |
 
 ## 🧠 The 9 jobs to be done (the skills)
 
@@ -82,7 +82,7 @@ conversation:
 1. **Bring the matter.** Drop in a contract, a request, or a question. The agent classifies it and sets priority and SLA.
 2. **The agent plans & routes.** It decomposes the job and dispatches the right specialist skills — like an M365 Copilot agent running tools.
 3. **Skills execute.** Each skill runs deterministically and emits a real artifact: redline set, compliance report, research memo, obligation schedule.
-4. **Guardian verifies & ships.** An AI-to-AI guardian checks citations, consistency and safety, then assembles an audit-trailed package. Evals score it continuously.
+4. **Guardian verifies & ships.** An AI-to-AI guardian checks citations, consistency and safety, then assembles an audit-trailed package.
 
 The `/how-it-works` page renders this as a live SVG flow diagram, with an explicit
 **now (mocked) vs. next (wired)** roadmap.
@@ -129,8 +129,8 @@ plain language, e.g.:
 - **"Run the full end-to-end mission"** — chains triage → review → redline → compliance → negotiation → verify into one package.
 - **📎 Upload a document** — pick one of five synthetic contracts; the agent connects to its (mock) MCP connectors and returns a cited risk review.
 
-In the **Evals** page, press **Run evaluation** to run the golden set of 20 prompts through
-an LLM-as-a-judge and watch per-dimension scores, verdicts and judge rationales stream in.
+In the **Evals** page, press **Play example report** to step through 20 example cases. The
+scores, verdicts and judge comments are hand-written. No model is run or judged.
 
 ## 🎨 Tech & design
 
@@ -170,7 +170,7 @@ lib/
     engine.ts        Intent router (message → skill)
     guidance.ts      Derives recommended changes + next steps per artifact
   evals/
-    suites.ts        Golden set (20 prompts) + LLM-as-a-judge scoring
+    suites.ts        20 example prompts with hand-written outputs and scores
 ```
 
 ## 🔗 Related projects

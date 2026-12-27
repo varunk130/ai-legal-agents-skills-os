@@ -147,7 +147,7 @@ export const NOW_NEXT = {
     "Deterministic, synthetic data — no live calls",
     "Full planner → skill → artifact flow",
     "Mocked rule-packs and playbook",
-    "Guardian + evals over real engine outputs",
+    "Guardian checks, plus a mock-up of an eval report",
   ],
   next: [
     "Wire real MCP connectors (CLM, research, vector store)",
